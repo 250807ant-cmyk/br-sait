@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - Biologique Recherche</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style_new.css">
+    <style>
+        /* ── Cart page layout ──────────────────────────────── */
+        .cart-page-container {
+            min-height: 60vh;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 5rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cart-title {
+            font-family: var(--font-body, 'Alegreya Sans', sans-serif);
+            font-weight: 500;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            letter-spacing: 0.01em;
+            color: #1a1a1a;
+            margin-bottom: 3rem;
+            text-align: left;
+            text-transform: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* ── empty state ────────────────────────────────────── */
+        .cart-empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .cart-empty-state svg {
+            opacity: 0.15;
+            transition: opacity 0.3s;
+        }
+        .cart-empty-state:hover svg {
+            opacity: 0.4;
+        }
+
+        .cart-empty-state p {
+            font-family: var(--font-body, 'Alegreya Sans', sans-serif);
+            font-size: 1.35rem;
+            color: #555;
+            font-weight: 400;
+        }
+
+        .cart-empty-state a {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 1.1rem 3rem;
+            background: #1a1a1a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-family: var(--font-body, 'Alegreya Sans', sans-serif);
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .cart-empty-state a:hover {
+            background: #333;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        /* ── TWO-COLUMN GRID ────────────────────────────────── */
+        .cart-layout-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .cart-layout-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .cart-title {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+
+        .cart-right {
+            position: sticky;
+            top: 100px;
+        }
+
+        /* ── items list ─────────────────────────────────────── */
+        #cart-items-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 110px 1fr auto auto auto;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .cart-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            border-color: rgba(0,0,0,0.06);
+        }
+
+        .cart-item__img {
+            width: 110px;
+            height: 110px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #F8F6F2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+
+        .cart-item:hover .cart-item__img {
+            transform: scale(1.03);
+        }
+
+        .cart-item__img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+            mix-blend-mode: multiply;
+        }
+
+        .cart-item__info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .cart-item__title {
+            font-family: var(--font-body, 'Alegreya Sans', sans-serif);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .cart-item__price-per {
+            font-family: var(--font-body, 'Alegreya Sans', sans-serif);
+            font-size: 1rem;
+            color: #777;
+            font-weight: 400;
+        }
+
+        /* qty controls */
+        .cart-item__controls {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #F8F6F2;
+            border-radius: 50px;
+            padding: 0.4rem 0.8rem;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .cart-qty-btn {
+            background: #fff;
+            border: none;
+            cursor: pointer;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .cart-qty-btn:hover {
+            background: #1a1a1a;
+            color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .cart-qty-btn:active {
+            transform: scale(0.95);
+        }
+
+        .cart-item__qty {
+            font-family: var(--font-body, 'Alegreya Sans', sans-serif);
+            font-size: 1.1rem;
+            font-weight: 500;
+            min-width: 24px;
+            text-align: center;
+            color: #1a1a1a;
+        }
+
+        /* item total */
+        .cart-item__total {
+            font-family: var(--font-body, 'Alegreya Sans', sans-serif);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            min-width: 100px;
+            text-align: right;
+        }
+
+        /* remove button */
+        .cart-item__remove {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            margin-left: 0.5rem;
+        }
+
+        .cart-item__remove:hover {
+            color: #ff4b4b;
+            background: rgba(255, 75, 75, 0.1);
+            transform: rotate(90deg);
+        }
+        
+        /* ── summary block ──────────────────────────────────── */
+        #cart-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            padding: 2.5rem;
+            background: #F8F6F2;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Trust Badges Styling */
+        .cart-trust-badges {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #555;
+            font-family: var(--font-body, 'Alegreya Sans', sans-serif);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        .trust-badge svg {
+            color: #1a1a1a;
+            flex-shrink: 0;
+            opacity: 0.8;
+        }
+
+        .cart-summary__row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-body, 'Alegreya Sans', sans-serif);
+            font-size: 1.15rem;
+            color: #555;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cart-summary__row.total {
+            font-family: var(--font-body, 'Alegreya Sans', sans-serif);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            padding-top: 1.5rem;
+            margin-top: 0.5rem;
+            border-top: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .cart-summary__actions {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cart-btn-checkout {
+            flex: 1;
+            padding: 1.2rem 2.5rem;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-family: var(--font-body, 'Alegreya Sans', sans-serif);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .cart-btn-checkout:hover {
+            background: #333;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            color: #fff;
+        }
+
+        #cart-clear-btn {
+            padding: 1.2rem 2rem;
+            background: #fff;
+            color: #555;
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 50px;
+            font-family: var(--font-body, 'Alegreya Sans', sans-serif);
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            min-width: 250px;
+        }
+
+        #cart-clear-btn:hover {
+            border-color: #ff4b4b;
+            color: #ff4b4b;
+            background: rgba(255, 75, 75, 0.03);
+        }
+
+        /* ── Mobile ─────────────────────────────────────────── */
+        @media (max-width: 768px) {
+            .cart-title {
+                font-size: 2.8rem;
+                margin-bottom: 2rem;
+            }
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+                grid-template-rows: auto auto auto;
+                gap: 1rem;
+                padding: 1.2rem;
+            }
+            .cart-item__img {
+                width: 80px;
+                height: 80px;
+                grid-row: span 2;
+            }
+            .cart-item__info {
+                grid-column: 2;
+            }
+            .cart-item__controls {
+                grid-column: 2;
+                justify-self: start;
+                margin-top: 0.5rem;
+            }
+            .cart-item__total {
+                grid-column: 1 / -1;
+                text-align: left;
+                margin-top: 0.5rem;
+                padding-top: 1rem;
+                border-top: 1px solid rgba(0,0,0,0.04);
+            }
+            .cart-item__remove {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            .cart-item {
+                position: relative;
+            }
+            .cart-summary__actions {
+                flex-direction: column;
+            }
+            #cart-clear-btn {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body style="background-color: #ffffff;">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="index.html" class="logo">
+                <img src="assets/лого.png" alt="Biologique Recherche Logo" class="logo-img">
+                Biologique Recherche
+            </a>
+        </div>
+        <div class="nav-right">
+            <a href="cart.html" class="nav-link cart-link">
+                Корзина
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 2L3 6V20C3 21.1046 3.89543 22 5 22H19C20.1046 22 21 21.1046 21 20V6L18 2H6Z"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M3 6H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M16 10C16 12.2091 14.2091 14 12 14C9.79086 14 8 12.2091 8 10" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="cart-count-badge" id="cartBadgeNav" style="display:none;"></span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="cart-page-container">
+        <h1 class="cart-title">Корзина</h1>
+
+        <!-- Empty state -->
+        <div class="cart-empty-state" id="cart-empty-msg" style="display:none;">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 2L3 6V20C3 21.1046 3.89543 22 5 22H19C20.1046 22 21 21.1046 21 20V6L18 2H6Z"
+                    stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3 6H21" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M16 10C16 12.2091 14.2091 14 12 14C9.79086 14 8 12.2091 8 10" stroke="#1a1a1a" stroke-width="1"
+                    stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <p>Ваша корзина пока пуста.</p>
+            <a href="catalog.html">Перейти в каталог</a>
+        </div>
+
+        <!-- Layout Grid for 2-column Desktop -->
+        <div class="cart-layout-grid">
+            
+            <div class="cart-left">
+                <!-- Items -->
+                <div id="cart-items-container"></div>
+            </div>
+
+            <div class="cart-right">
+                <!-- Summary -->
+                <div id="cart-summary" style="display:none;">
+                    <div class="cart-summary__row">
+                        <span>Товаров в корзине</span>
+                        <span id="cart-items-count">0</span>
+                    </div>
+                    <div class="cart-summary__row total">
+                        <span>Итого</span>
+                        <span id="cart-total-price">0 ₽</span>
+                    </div>
+                    <div class="cart-summary__actions">
+                        <button class="cart-btn-checkout">Оформить заказ</button>
+                        <button id="cart-clear-btn">Очистить корзину</button>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="cart-trust-badges">
+                        <div class="trust-badge">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <span>Безопасная оплата</span>
+                        </div>
+                        <div class="trust-badge">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                            <span>Оригинальная продукция</span>
+                        </div>
+                        <div class="trust-badge">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                            <span>Фирменная упаковка</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Contacts Block -->
+    <footer class="contacts-section" id="contacts">
+
+        <!-- Top gold divider -->
+        <div class="contacts-top-bar"></div>
+
+        <div class="contacts-inner">
+
+            <!-- Brand column -->
+            <div class="contacts-brand-col">
+                <div class="contacts-brand-name">Biologique<br>Recherche</div>
+                <p class="contacts-tagline">Парижский косметический дом.<br>Индивидуальный уход с 1975.</p>
+                <div class="contacts-socials">
+                    <a href="#" class="contacts-social-link" target="_blank" aria-label="Instagram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                    </a>
+                    <a href="#" class="contacts-social-link" target="_blank" aria-label="Telegram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 5L2 12.5l7 1M21 5l-5 15-4-6.5M21 5L9 13.5m0 0L10 19l2.5-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <a href="#" class="contacts-social-link" target="_blank" aria-label="VKontakte">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="none"/><path d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12z" stroke="currentColor" stroke-width="1.5"/><path d="M7 9.5v5M17 9.5v5M7 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Nav column -->
+            <div class="contacts-nav-col">
+                <span class="contacts-col-label">Навигация</span>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="cart.html">Корзина</a></li>
+                    <li><a href="#">О бренде</a></li>
+                </ul>
+            </div>
+
+            <!-- Info column -->
+            <div class="contacts-info-col">
+                <span class="contacts-col-label">Контакты</span>
+                <ul>
+                    <li><a href="tel:+78001234567">+7 800 123-45-67</a></li>
+                    <li><a href="mailto:info@biologique-recherche.ru">info@biologique-recherche.ru</a></li>
+                    <li>Москва, ул. Петровка, 20</li>
+                </ul>
+            </div>
+
+            <!-- Hours column -->
+            <div class="contacts-hours-col">
+                <span class="contacts-col-label">Режим работы</span>
+                <ul>
+                    <li>Пн–Пт: 10:00 – 20:00</li>
+                    <li>Сб: 11:00 – 19:00</li>
+                    <li>Вс: выходной</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="contacts-bottom">
+            <span class="contacts-copy">&copy; 2025 Biologique Recherche</span>
+            <span class="contacts-bottom-sep">·</span>
+            <span class="contacts-copy">Все права защищены</span>
+        </div>
+    </footer>
+
+    <!-- Fullscreen Menu Overlay -->
+    <div class="fullscreen-menu" id="fullscreenMenu">
+        <div class="menu-content">
+            <ul class="menu-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог товаров</a></li>
+                <li><a href="cart.html">Корзина</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Hamburger Menu Logic
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const fullscreenMenu = document.getElementById('fullscreenMenu');
+
+        if (hamburgerBtn && fullscreenMenu) {
+            hamburgerBtn.addEventListener('click', () => {
+                hamburgerBtn.classList.toggle('active');
+                fullscreenMenu.classList.toggle('active');
+                document.body.style.overflow = fullscreenMenu.classList.contains('active') ? 'hidden' : '';
+            });
+
+            const menuLinks = fullscreenMenu.querySelectorAll('.menu-links a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburgerBtn.classList.remove('active');
+                    fullscreenMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+        }
+    </script>
+
+    <script src="js/cart.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biologique Recherche - Индивидуальный уход</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style_new.css">
+</head>
+
+<body class="home-page">
+
+    <!-- Navigation -->
+    <nav class="navbar" id="mainNavbar">
+        <div class="nav-left">
+            <div class="hamburger-wrapper" id="hamburgerWrapper">
+                <button class="hamburger-btn" id="hamburgerBtn" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <a href="index.html" class="logo">
+                <img src="assets/лого.png" alt="Biologique Recherche Logo" class="logo-img">
+                Biologique Recherche
+            </a>
+        </div>
+        <div class="nav-right">
+            <a href="cart.html" class="nav-link cart-link">
+                Корзина
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 2L3 6V20C3 21.1046 3.89543 22 5 22H19C20.1046 22 21 21.1046 21 20V6L18 2H6Z"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M3 6H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M16 10C16 12.2091 14.2091 14 12 14C9.79086 14 8 12.2091 8 10" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ===== INITIAL HERO BANNER ===== -->
+    <section class="top-banner-scroll-container">
+        <div class="top-banner-sticky">
+            <!-- Текст поверх -->
+            <div class="top-banner-content" id="bannerText">
+
+                <div class="bracket-slider-wrapper">
+                    <span class="bracket-char">(</span>
+                    <div class="bracket-slider" id="bracketSlider">
+                        <div class="slide active"><img src="assets/фото товара/Group 1205.png" alt="Product"></div>
+                        <div class="slide"><img src="assets/фото товара/Group 1274.png" alt="Product"></div>
+                        <div class="slide"><img src="assets/фото товара/Group 1276.png" alt="Product"></div>
+                        <div class="slide"><img src="assets/фото товара/Group 1277.png" alt="Product"></div>
+                        <div class="slide"><img src="assets/фото товара/Group 1278.png" alt="Product"></div>
+                    </div>
+                    <span class="bracket-char">)</span>
+                </div>
+
+                <h1 class="top-banner-title">
+                    Искусство <span class="title-italic">истинной</span><br>
+                    абсолютной красоты
+                </h1>
+
+                <p class="top-banner-subtitle">
+                    Откройте для себя уникальную методологию персонального ухода,<br>
+                    созданную для преображения вашей кожи. Мы объединяем клиническую<br>
+                    эффективность и чистейшие ботанические экстракты.
+                </p>
+
+                <div class="top-banner-actions">
+                    <a href="catalog.html" class="hero-btn">В каталог</a>
+                    <a href="#blueSection" class="hero-btn-outline">
+                        О нас
+                    </a>
+                </div>
+            </div>
+
+            <!-- Рука 1 — выезжает СЛЕВА -->
+            <img src="assets/рука1.png" alt="" class="banner-hand banner-hand-left" id="handLeft">
+            <!-- Рука 2 — выезжает СПРАВА -->
+            <img src="assets/рука2.png" alt="" class="banner-hand banner-hand-right" id="handRight">
+        </div>
+    </section>
+    <!-- ===== SECTION 2 (White Block) ===== -->
+    <section class="white-block">
+
+        <!-- Category Filters + Scroll Arrows -->
+        <div class="category-bar">
+            <div class="category-filters">
+                <h2 class="cat-btn active">Бестселлеры</h2>
+            </div>
+            <div class="wb-scroll-btns">
+                <button class="wb-scroll-btn" id="scrollPrev" aria-label="Назад">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <button class="wb-scroll-btn" id="scrollNext" aria-label="Вперёд">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Cards -->
+        <div class="wb-product-grid">
+
+            <div class="wb-card" data-id="creme_verte_espoir_ar">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="Crème Verte Espoir AR">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME VERTE ESPOIR AR</div>
+                    <span class="wb-price">11 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-id="serum_pigm">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1274.png" alt="Serum Pigm 400">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">SERUM PIGM 400</div>
+                    <span class="wb-price">20 900 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-id="lotion_p50">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1276.png" alt="Lotion P50">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LOTION P50</div>
+                    <span class="wb-price">от 7 350 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-id="masque_vivant">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1277.png" alt="Masque VIVANT">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">MASQUE VIVANT</div>
+                    <span class="wb-price">от 9 900 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-id="serum_complexe_iribiol">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1278.png" alt="Sérum Complexe Iribiol">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">COMPLEXE IRIBIOL SERUM AUTHENTIQUE</div>
+                    <span class="wb-price">10 600 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-id="emulsion_originale_ev">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1279.png" alt="Émulsion Originale E.V.">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">Émulsion Originale E.V.</div>
+                    <span class="wb-price">21 000 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-id="creme_bio60">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1280.png" alt="Crème BIO60">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">Crème BIO60</div>
+                    <span class="wb-price">33 000 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-id="huile_fondamentale">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/907d0f56-cb6d-4890-af29-f7a4f3f56fd6 (1) 2-Photoroom 3.png"
+                        alt="Huile Fondamentale">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">Huile Fondamentale</div>
+                    <span class="wb-price">15 000 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="wb-pagination" id="wb-pagination">
+            <span class="wb-dot active"></span>
+            <span class="wb-dot"></span>
+            <span class="wb-dot"></span>
+            <span class="wb-dot"></span>
+            <span class="wb-dot"></span>
+            <span class="wb-dot"></span>
+        </div>
+
+    </section>
+
+    <!-- ===== HERO SECTION (Scroll Parallax) ===== -->
+    <section class="hero-scroll-container" style="height: 550vh;">
+        <div class="hero-sticky-element" style="position: sticky; top: 0; height: 100vh; overflow: hidden;">
+            <img src="assets/фон.png" alt="Biologique Hero Image" class="hero-bg-img">
+
+            <!-- Scene 2 Overlay (Безупречность) -->
+            <div class="scene-2-overlay" id="scene2Overlay" style="position: absolute; top: 100%; left: 0; width: 100vw; height: 100vh; background: #0b1528; z-index: 2; will-change: transform;">
+                <div class="scene-2-block">
+                    <div class="slogan-container scene-2-split" id="sloganContainer">
+                        <div class="scene-2-left">
+                            <span class="scene-2-label">→ (Методология)</span>
+                            <h2 class="premium-slogan" style="color: #FFFFFF;">Безупречность в<br>каждой детали</h2>
+                            <p class="premium-sub-slogan" style="color: #D7C091;">
+                                Эксклюзивные формулы, созданные в лабораториях Парижа. Бескомпромиссная
+                                эффективность и абсолютная роскошь в каждой капле.
+                            </p>
+                            <p class="scene-2-desc">Истинная ценность кроется в высочайшей концентрации активных
+                                ингредиентов. Мы тщательно отбираем лучшее сырье и применяем методы холодной
+                                экстракции, чтобы сохранить первозданную живую силу растительных, морских и
+                                био-клеточных компонентов.</p>
+                            <a href="about.html" class="hero-btn scene-2-btn">Узнать больше</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Chips Overlay (Подбери уход) -->
+            <div class="scene-2-overlay chips-overlay" id="chipsOverlay" style="position: absolute; top: 100%; left: 0; width: 100vw; height: 100vh; background: #0b1528; color: #ffffff; z-index: 4; will-change: transform;">
+                <div class="chips-block-inner" style="height: 100vh; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 10%; text-align: center;">
+                    <h2 class="chips-title" style="font-family: var(--font-heading); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 500; margin-bottom: 3rem; color: #ffffff; letter-spacing: -0.01em;">
+                        Подбери уход <span style="font-style: italic; font-weight: 300; color: var(--color-gold); font-family: var(--font-heading);">именно</span> под себя
+                    </h2>
+                    
+                    <div class="chips-container" id="skinChipsContainer" style="display: flex; flex-direction: column; gap: 12px; align-items: center; width: 100%;">
+                        <div class="chips-row" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                            <button class="skin-chip" data-category="anti-age">антивозрастной уход</button>
+                            <button class="skin-chip" data-category="sensitive">чувствительная кожа</button>
+                            <button class="skin-chip" data-category="pro">профессиональный уход</button>
+                        </div>
+                        <div class="chips-row" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                            <button class="skin-chip" data-category="all">весь уход</button>
+                            <button class="skin-chip" data-category="face">уход за лицом</button>
+                            <button class="skin-chip" data-category="body">уход за телом</button>
+                        </div>
+                        <div class="chips-row" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                            <button class="skin-chip" data-category="cleansing">очищение кожи</button>
+                            <button class="skin-chip" data-category="makeup">декоративная косметика</button>
+                            <button class="skin-chip" data-category="men">мужской уход</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Scrub Jar Wrapper (Allows pinned scaling without float effect) -->
+            <div id="heroJarWrapper" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none;">
+                <div class="hero-jar-parallax" id="heroJar" style="pointer-events: auto;">
+                    <img src="assets/банка.png" alt="Biologique Product">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKIN-GALLERY WRAPPER ===== -->
+    <div class="skin-gallery-wrapper" style="position: relative; z-index: 5; margin-top: -270vh;">
+
+
+    <!-- ===== GALLERY SCROLL SECTION ===== -->
+    <section class="gallery-scroll-container">
+        <div class="gallery-sticky-element" style="position: sticky; top: 0; height: 100vh; overflow: hidden;">
+            <!-- ===== FOREGROUND: SCENE 3 WHITE OVERLAY ===== -->
+            <div class="scene-3-overlay" id="scene3Overlay" style="transform: translateX(100%); pointer-events: auto;">
+
+                <!-- Horizontal Gallery (animated on scroll) -->
+                <div class="scene-3-gallery-wrapper">
+                    <div class="scene-3-gallery-track" id="scene3GalleryTrack">
+                        <div class="gallery-item item-2">
+                            <img src="assets/3/35eaaf89aaae7aeaebab36bec4b08d35 2.png" alt="Gallery Image 2">
+                            <p class="gallery-caption">Каждый ритуал начинается с прикосновения. Мы создаём
+                                текстуры,
+                                которые ощущаются как вторая кожа — невесомые, живые, запоминающиеся.</p>
+                        </div>
+                        <div class="gallery-item item-3">
+                            <img src="assets/3/48573096f5fd2c662a85a8a1c1aaa98d 2.png" alt="Gallery Image 3">
+                        </div>
+                        <div class="gallery-item item-4">
+                            <img src="assets/3/7447bbd992290af05f84a23d3c7db0e2 3.png" alt="Gallery Image 4">
+                        </div>
+                        <div class="gallery-item item-6">
+                            <img src="assets/3/20260303_1827_Golden Hour Portrait_remix_01kjt4ydfhe35tg5gkm65yaemf (3) 1.png"
+                                alt="Gallery Image 6">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Static Text — bottom-left -->
+                <div class="s3-text-block">
+                    <span class="studio-small-label">→ (Парижская студия)</span>
+                    <p class="studio-main-text">
+                        Мы — парижский косметический дом, рождённый из ритуалов красоты, света и движения.
+                        Наши формулы создаются на стыке науки и чувственности, текстуры и памяти, кожи и эмоции.
+                        Мы разрабатываем уход и макияж для тех, кто выбирает не эффект — а ощущение.<br>
+                        Не просто быть увиденной — быть запомненной.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    </div> <!-- END SKIN-GALLERY WRAPPER -->
+
+
+
+
+
+
+
+    <!-- ===== DUPLICATED SCIENCE OF BEAUTY SECTION ===== -->
+    <section class="blue-section blue-section--inline" id="blueSectionInline">
+        <div class="blue-section__inner reveal-up">
+            <div class="blue-section__top-row">
+                <div class="blue-section__top-left">
+                    <span class="blue-section__label">→ (Философия)</span>
+                    <h2 class="blue-section__title">Наука<br>красоты</h2>
+                </div>
+                <div class="blue-section__top-right">
+                    <p class="blue-section__desc reveal-up" style="--delay: 0.05s">
+                        Биологически активные формулы, созданные на стыке науки и природы.
+                        Каждый продукт — результат десятилетий клинических исследований в
+                        лабораториях Парижа, адаптированный к индивидуальному состоянию кожи.
+                    </p>
+                </div>
+            </div>
+
+            <div class="blue-section__stats">
+                <div class="blue-section__stat reveal-up" style="--delay: 0.1s">
+                    <span class="stat-number">40+</span>
+                    <span class="stat-label">лет исследований</span>
+                </div>
+                <div class="blue-section__stat reveal-up" style="--delay: 0.2s">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">ингредиентов биологического происхождения</span>
+                </div>
+                <div class="blue-section__stat reveal-up" style="--delay: 0.3s">
+                    <span class="stat-number">120</span>
+                    <span class="stat-label">уникальных формул</span>
+                </div>
+                <div class="blue-section__stat reveal-up" style="--delay: 0.4s">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">французское производство</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ SECTION ===== -->
+    <section class="faq-section" id="faqSection">
+        <div class="faq-inner">
+            <h2 class="faq-title">Остались вопросы?</h2>
+            <div class="faq-list">
+                
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Как подобрать правильный уход для моего состояния кожи?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Философия Biologique Recherche строится на концепции «Состояний кожи» (Skin Instants©). Ваша кожа меняется в течение дня и на протяжении жизни. Для точного подбора средств мы рекомендуем пройти индивидуальную консультацию с нашими сертифицированными экспертами, которые составят персональную программу ухода, учитывающую все особенности вашей кожи в данный момент.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>В чем уникальность лосьонов P50?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Лосьоны P50 — культовый продукт нашего бренда. Это мультифункциональные средства, которые мягко отшелушивают, балансируют уровень pH, регулируют выделение себума и подготавливают кожу к последующему уходу. Важно подобрать правильную версию лосьона (P50, P50V, P50W или P50 PIGM 400), которая идеально подойдет именно вашему состоянию кожи.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Почему продукты Biologique Recherche имеют специфический аромат?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Мы осознанно отказались от использования искусственных отдушек в наших формулах, чтобы минимизировать риск аллергических реакций и сохранить максимальную эффективность активных ингредиентов. Специфический аромат является естественным запахом чистых ботанических, морских и био-клеточных экстрактов высокой концентрации.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Где производятся продукты бренда?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Вся продукция Biologique Recherche разрабатывается и производится исключительно в нашей собственной лаборатории в пригороде Парижа. Это позволяет нам полностью контролировать процесс создания на каждом этапе, использовать методы холодной экстракции и гарантировать высочайшее качество каждого флакона.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Block -->
+    <footer class="contacts-section" id="contacts">
+
+        <!-- Top gold divider -->
+        <div class="contacts-top-bar"></div>
+
+        <div class="contacts-inner">
+
+            <!-- Brand column -->
+            <div class="contacts-brand-col">
+                <div class="contacts-brand-name">Biologique<br>Recherche</div>
+                <p class="contacts-tagline">Парижский косметический дом.<br>Индивидуальный уход с 1975.</p>
+                <div class="contacts-socials">
+                    <a href="#" class="contacts-social-link" target="_blank" aria-label="Instagram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                    </a>
+                    <a href="#" class="contacts-social-link" target="_blank" aria-label="Telegram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 5L2 12.5l7 1M21 5l-5 15-4-6.5M21 5L9 13.5m0 0L10 19l2.5-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <a href="#" class="contacts-social-link" target="_blank" aria-label="VKontakte">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="none"/><path d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12z" stroke="currentColor" stroke-width="1.5"/><path d="M7 9.5v5M17 9.5v5M7 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Nav column -->
+            <div class="contacts-nav-col">
+                <span class="contacts-col-label">Навигация</span>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="cart.html">Корзина</a></li>
+                    <li><a href="#">О бренде</a></li>
+                </ul>
+            </div>
+
+            <!-- Info column -->
+            <div class="contacts-info-col">
+                <span class="contacts-col-label">Контакты</span>
+                <ul>
+                    <li><a href="tel:+78001234567">+7 800 123-45-67</a></li>
+                    <li><a href="mailto:info@biologique-recherche.ru">info@biologique-recherche.ru</a></li>
+                    <li>Москва, ул. Петровка, 20</li>
+                </ul>
+            </div>
+
+            <!-- Hours column -->
+            <div class="contacts-hours-col">
+                <span class="contacts-col-label">Режим работы</span>
+                <ul>
+                    <li>Пн–Пт: 10:00 – 20:00</li>
+                    <li>Сб: 11:00 – 19:00</li>
+                    <li>Вс: выходной</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="contacts-bottom">
+            <span class="contacts-copy">&copy; 2025 Biologique Recherche</span>
+            <span class="contacts-bottom-sep">·</span>
+            <span class="contacts-copy">Все права защищены</span>
+        </div>
+    </footer>
+
+    <!-- Fullscreen Menu Overlay -->
+    <div class="fullscreen-menu" id="fullscreenMenu">
+        <span class="menu-close-hint">ESC / клик для закрытия</span>
+        <div class="menu-content">
+            <ul class="menu-links">
+                <li><span class="menu-item-number">01</span><a href="index.html">Главная</a></li>
+                <li><span class="menu-item-number">02</span><a href="catalog.html">Каталог</a></li>
+                <li><span class="menu-item-number">03</span><a href="cart.html">Корзина</a></li>
+                <li><span class="menu-item-number">04</span><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+        <div class="menu-side-panel">
+            <p class="menu-side-tagline">Искусство истинной красоты, рождённое в лабораториях Парижа.</p>
+            <div class="menu-side-contacts">
+                <span class="menu-side-label">Связь</span>
+                <a href="tel:+78001234567">+7 800 123-45-67</a>
+                <a href="mailto:info@biologique-recherche.ru">info@biologique-recherche.ru</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hamburger Menu Logic
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const hamburgerWrapper = document.getElementById('hamburgerWrapper');
+        const fullscreenMenu = document.getElementById('fullscreenMenu');
+
+        function openMenu() {
+            hamburgerBtn.classList.add('active');
+            fullscreenMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            hamburgerBtn.classList.remove('active');
+            fullscreenMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        if (hamburgerBtn && fullscreenMenu) {
+            hamburgerBtn.addEventListener('click', () => {
+                if (fullscreenMenu.classList.contains('active')) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            // Close menu when clicking a link
+            const menuLinks = fullscreenMenu.querySelectorAll('.menu-links a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            // Close on ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && fullscreenMenu.classList.contains('active')) {
+                    closeMenu();
+                }
+            });
+        }
+
+        // Navbar scrolled class
+        const navbar = document.getElementById('mainNavbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }, { passive: true });
+
+        const grid = document.querySelector('.wb-product-grid');
+        const dots = document.querySelectorAll('#wb-pagination .wb-dot');
+        const totalCards = document.querySelectorAll('.wb-card').length;
+
+        function updateDots() {
+            const cardWidth = grid.querySelector('.wb-card').offsetWidth + 32;
+            const index = Math.round(grid.scrollLeft / cardWidth);
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        }
+
+        grid.addEventListener('scroll', updateDots, { passive: true });
+
+        document.getElementById('scrollNext').addEventListener('click', () => {
+            const cardWidth = grid.querySelector('.wb-card').offsetWidth + 32;
+            grid.scrollBy({ left: cardWidth, behavior: 'smooth' });
+        });
+        document.getElementById('scrollPrev').addEventListener('click', () => {
+            const cardWidth = grid.querySelector('.wb-card').offsetWidth + 32;
+            grid.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+        });
+
+        /* Click on dot to jump to that card */
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                const cardWidth = grid.querySelector('.wb-card').offsetWidth + 32;
+                grid.scrollTo({ left: cardWidth * i, behavior: 'smooth' });
+            });
+        });
+
+
+
+
+    </script>
+    <!-- FAQ accordion -->
+    <script>
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.faq-item');
+                const answer = item.querySelector('.faq-answer');
+                const isOpen = item.classList.contains('open');
+
+                // Close all
+                document.querySelectorAll('.faq-item.open').forEach(openItem => {
+                    openItem.classList.remove('open');
+                    openItem.querySelector('.faq-answer').style.maxHeight = '0';
+                    openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                });
+
+                // Open clicked (unless it was already open)
+                if (!isOpen) {
+                    item.classList.add('open');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+    </script>
+
+    <script src="js/cart.js"></script>
+
+    <!-- Product Navigation JS -->
+    <script>
+        document.querySelectorAll('.wb-card').forEach(card => {
+            card.style.cursor = 'pointer';
+            card.addEventListener('click', (e) => {
+                // If they clicked the add to cart button directly, we handle it or let cart.js handle it
+                if (e.target.closest('.wb-add-btn')) {
+                    const id = card.dataset.id;
+                    const items = JSON.parse(localStorage.getItem('br_cart')) || [];
+
+                    let title = card.querySelector('.wb-card__title')?.textContent || id;
+                    let price = Number(card.dataset.price) || 0;
+                    let imgSrc = card.querySelector('img')?.src || '';
+                    let variantId = id;
+
+                    const idx = items.findIndex(c => c.id === variantId);
+
+                    if (idx === -1) {
+                        items.push({ id: variantId, title: title, price: price, imgSrc: imgSrc, qty: 1 });
+                    } else {
+                        items[idx].qty = (items[idx].qty || 1) + 1;
+                    }
+
+                    localStorage.setItem('br_cart', JSON.stringify(items));
+
+                    const btn = e.target.closest('.wb-add-btn');
+                    btn.style.background = '#ccc';
+                    setTimeout(() => { btn.style.background = ''; }, 500);
+                    return;
+                }
+
+                // Do not navigate if user is interacting with the swipe-to-cart track
+                if (e.target.closest('.drag-track')) {
+                    return;
+                }
+
+                // Navigate to product page
+                const id = card.dataset.id;
+                if (id) {
+                    window.location.href = 'product.html?id=' + encodeURIComponent(id);
+                }
+            });
+        });
+
+
+
+        // Scrub Jar Animation on Scroll with requestAnimationFrame for maximum smoothness
+        let ticking = false;
+
+        function updateParallax() {
+            // ===== BANNER SCROLL ANIMATION =====
+            const bannerContainer = document.querySelector('.top-banner-scroll-container');
+            const bannerText = document.getElementById('bannerText');
+            const handLeft = document.getElementById('handLeft');
+            const handRight = document.getElementById('handRight');
+
+            if (bannerContainer && bannerText && handLeft && handRight) {
+                const bannerRect = bannerContainer.getBoundingClientRect();
+                const bannerScrollable = bannerContainer.offsetHeight - window.innerHeight;
+                const bannerScrolled = -bannerRect.top;
+                // Прогресс от 0 до 1 пока скроллим первый блок
+                const bannerProgress = Math.max(0, Math.min(1, bannerScrolled / bannerScrollable));
+
+                // Текст исчезает быстро — за первые 55% скролла
+                const textOpacity = Math.max(0, 1 - bannerProgress / 0.55);
+                bannerText.style.opacity = textOpacity;
+
+                // Руки выезжают плавнее
+                const handProgress = bannerProgress;
+                const handEased = 1 - Math.pow(1 - handProgress, 1.5); // Софтовое замедление (1.5) вместо резкого кубического
+
+                const leftOffset = 32 - (32 * handEased);
+                const rightOffset = 15 - (15 * handEased);
+
+                handLeft.style.transform = `translateX(-${leftOffset}%)`;
+                handRight.style.transform = `translateX(${rightOffset}%)`;
+            }
+
+            // First scroll container (Jar + Безупречность + Chips)
+            const heroScrollContainer = document.querySelector('.hero-scroll-container');
+            const jar = document.getElementById('heroJar');
+            const jarWrapper = document.getElementById('heroJarWrapper');
+            const scene2 = document.getElementById('scene2Overlay');
+            const chipsOverlay = document.getElementById('chipsOverlay');
+            const heroBg = document.querySelector('.hero-bg-img');
+
+            if (heroScrollContainer && jar && scene2 && chipsOverlay) {
+                const rect1 = heroScrollContainer.getBoundingClientRect();
+                const currentScroll1 = Math.max(0, -rect1.top);
+
+                // Phase 1: Jar scaling and text fading in (0 to 100vh)
+                let jarProgress = Math.max(0, Math.min(1, currentScroll1 / window.innerHeight));
+                const scale = 1 + (0.2 * jarProgress);
+                const jarX = -50 + (70 * jarProgress);
+                const jarY = -55;
+
+                jar.style.transform = `translate(${jarX}%, ${jarY}%) scale(${scale})`;
+
+                // "Безупречность" block slides up exactly as before (from 100vh to 0vh)
+                // At 100vh of scroll, it hits 0vh and covers exactly the screen.
+                let scene2Y = -100 * jarProgress; // Use jarProgress for initial slide-in!
+
+                // Phase 2: Chips slide up (180vh to 280vh)
+                // Added an 80vh pause after Phase 1 so the Scene 2 'Jar' block has time to be read statically
+                let pause1Px = window.innerHeight * 0.8;
+                let scrollAfterPhase1 = Math.max(0, currentScroll1 - window.innerHeight - pause1Px);
+                let chipsProgress = Math.max(0, Math.min(1, scrollAfterPhase1 / window.innerHeight));
+
+                // upwardOffset is forcing the container up. The user wants the chips to be STATIC
+                // and the gallery to slide over it from the right. So we freeze everything at 0!
+                let upwardOffset = 0; 
+
+                // Combine Phase 1 slide-in with Phase 3 scroll-away
+                // scene2 Translate Y (vh to px for phase 1)
+                const phase1TranslatePx = (scene2Y / 100) * window.innerHeight;
+                scene2.style.transform = `translateY(${phase1TranslatePx + upwardOffset}px)`;
+
+                const slogan = document.getElementById('sloganContainer');
+                if (slogan) {
+                    slogan.style.opacity = jarProgress; 
+                    slogan.style.transform = `translateY(${30 - (30 * jarProgress)}px)`;
+                }
+
+                // Make the Jar and Background scroll away smoothly too in Phase 3
+                if (jarWrapper) {
+                    jarWrapper.style.transform = `translateY(${upwardOffset}px)`;
+                }
+                if (heroBg) {
+                    heroBg.style.transform = `translateY(${upwardOffset}px)`;
+                }
+
+                // New Chips block slides in from bottom OVER the pinned scene2
+                // It starts at top: 100% natively.
+                // We translate it up by 100vh based on chipsProgress, plus upwardOffset for Phase 3.
+                let chipsTranslatePx = (-100 * chipsProgress / 100) * window.innerHeight;
+                chipsOverlay.style.transform = `translateY(${chipsTranslatePx + upwardOffset}px)`;
+
+                // Dynamic bloom animation for title and chips as the block slides in
+                const chipsTitle = chipsOverlay.querySelector('.chips-title');
+                if (chipsTitle) {
+                    let titleP = Math.max(0, Math.min(1, (chipsProgress - 0.1) / 0.6));
+                    chipsTitle.style.opacity = titleP;
+                    chipsTitle.style.transform = `translateY(${40 - 40 * titleP}px)`;
+                }
+
+                const chipElems = chipsOverlay.querySelectorAll('.skin-chip');
+                if (chipElems.length) {
+                    chipElems.forEach((chip, idx) => {
+                        let delay = idx * 0.03; 
+                        let p = Math.max(0, Math.min(1, (chipsProgress - 0.2 - delay) / 0.5));
+                        chip.style.opacity = p;
+                        chip.style.transform = `translateY(${25 - 25 * p}px) scale(${0.95 + 0.05 * p})`;
+                    });
+                }
+            }
+
+            // Second phase logic for Scene 3 now handled by its own container again
+            const galleryContainer = document.querySelector('.gallery-scroll-container');
+            const galleryTrack = document.getElementById('scene3GalleryTrack');
+
+            if (galleryContainer && galleryTrack) {
+                const rect2 = galleryContainer.getBoundingClientRect();
+                const currentScroll2 = Math.max(0, -rect2.top);
+                const maxScroll2 = galleryContainer.offsetHeight - window.innerHeight;
+
+                let progress2 = Math.max(0, Math.min(1, currentScroll2 / (maxScroll2 > 0 ? maxScroll2 : 1)));
+
+
+                // Phase 2A: Slide the white block in over the frozen skin concerns (first 30% of scroll timeline = 90vh)
+                let phase2A = Math.min(1, progress2 / 0.3);
+                const scene3X = 100 - (100 * phase2A);
+
+                const scene3 = document.getElementById('scene3Overlay');
+                if (scene3) scene3.style.transform = `translateX(${scene3X}%)`;
+
+                // Phase 2B: Slide the gallery photos (remaining 70% of scroll timeline)
+                let phase2B = Math.max(0, Math.min(1, (progress2 - 0.3) / 0.7));
+                const galleryX = 60 - (60 * phase2B);
+                galleryTrack.style.transform = `translateX(${galleryX}vw)`;
+            }
+
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                window.requestAnimationFrame(function () {
+                    updateParallax();
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // Initial setup on load
+        updateParallax();
+
+        // ── Scroll Reveal for .reveal-up elements ──
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-up').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+
+
+        // ===== BRACKET SLIDER ANIMATION =====
+        (function () {
+            const bracketSlides = document.querySelectorAll('#bracketSlider .slide');
+            if (bracketSlides.length > 0) {
+                let currentIdx = 0;
+                setInterval(() => {
+                    bracketSlides[currentIdx].classList.remove('active');
+                    currentIdx = (currentIdx + 1) % bracketSlides.length;
+                    bracketSlides[currentIdx].classList.add('active');
+                }, 2000);
+            }
+        })();
+
+        // ===== CHIPS SELECTION LOGIC =====
+        (function () {
+            const chips = document.querySelectorAll('#skinChipsContainer .skin-chip');
+            if (!chips.length) return;
+
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const category = chip.dataset.category || 'all';
+                    
+                    // Add active class for quick visual feedback
+                    chips.forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+
+                    // Navigate to catalog adding category query parameter
+                    setTimeout(() => {
+                        window.location.href = 'catalog.html?category=' + encodeURIComponent(category);
+                    }, 250);
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

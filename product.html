@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар - Biologique Recherche</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style_new.css">
+    <style>
+        .product-page-container {
+            padding: 120px 5% 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: calc(100vh - 300px);
+        }
+
+        .product-breadcrumbs {
+            margin-bottom: 40px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .product-breadcrumbs a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .product-breadcrumbs a:hover {
+            color: #000;
+        }
+
+        .product-main {
+            display: flex;
+            gap: 60px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .product-image-col {
+            flex: 1;
+            min-width: 300px;
+            background: #fdfdfd;
+            border-radius: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-image-col img {
+            max-width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
+        }
+
+        .product-info-col {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .product-badge {
+            display: inline-block;
+            background: #eee;
+            color: #555;
+            padding: 6px 14px;
+            border-radius: 0;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            align-self: flex-start;
+        }
+
+        .product-title {
+            font-size: 42px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #111;
+            line-height: 1.1;
+        }
+
+        .product-desc {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.4;
+            margin-bottom: 40px;
+        }
+
+        .product-price {
+            font-size: 32px;
+            font-weight: 500;
+            color: #111;
+            margin-bottom: 30px;
+        }
+
+        .product-add-btn {
+            background: #111;
+            color: #fff;
+            border: none;
+            padding: 18px 40px;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-add-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-add-btn.added {
+            background: #4caf50;
+        }
+
+        .product-variants {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .variant-pill {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 0;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fff;
+            color: #333;
+        }
+
+        .variant-pill:hover {
+            border-color: #111;
+        }
+
+        .variant-pill.active {
+            background: #111;
+            color: #fff;
+            border-color: #111;
+        }
+
+        .product-add-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-add-btn.added {
+            background: #4caf50;
+        }
+
+        @media (max-width: 900px) {
+            .product-main {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .product-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body style="background-color: #ffffff;">
+
+    <!-- Navigation -->
+    <nav class="navbar" style="background: #1A1A1A;">
+        <div class="nav-left">
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Меню">
+                <span style="background: #ffffff;"></span>
+                <span style="background: #ffffff;"></span>
+                <span style="background: #ffffff;"></span>
+            </button>
+            <a href="index.html" class="logo" style="color: #ffffff;">
+                <img src="assets/лого.png" alt="Biologique Recherche Logo" class="logo-img">
+                Biologique Recherche
+            </a>
+        </div>
+        <div class="nav-right">
+            <a href="cart.html" class="nav-link cart-link" style="color: #ffffff;">
+                Корзина
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 2L3 6V20C3 21.1046 3.89543 22 5 22H19C20.1046 22 21 21.1046 21 20V6L18 2H6Z"
+                        stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M3 6H21" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M16 10C16 12.2091 14.2091 14 12 14C9.79086 14 8 12.2091 8 10" stroke="#ffffff"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Fullscreen Menu Overlay -->
+    <div class="fullscreen-menu" id="fullscreenMenu">
+        <div class="menu-content">
+            <ul class="menu-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог товаров</a></li>
+                <li><a href="cart.html">Корзина</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="product-page-container">
+        <div class="product-breadcrumbs">
+            <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span id="bcName">Загрузка...</span>
+        </div>
+
+        <div class="product-main" id="productContent" style="display: none;">
+            <div class="product-image-col">
+                <img id="productImg" src="" alt="Product Image">
+            </div>
+            <div class="product-info-col">
+                <div class="product-badge" id="productCategory">Категория</div>
+                <h1 class="product-title" id="productTitle">Название товара</h1>
+                <p class="product-desc" id="productDesc">Описание товара...</p>
+                <div class="product-price" id="productPrice">0 ₽</div>
+
+                <div class="product-variants" id="productVariants" style="display: none;"></div>
+
+                <button class="product-add-btn" id="addToCartBtn">
+                    В корзину
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 2L3 6V20C3 21.1046 3.89543 22 5 22H19C20.1046 22 21 21.1046 21 20V6L18 2H6Z"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M3 6H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M16 10C16 12.2091 14.2091 14 12 14C9.79086 14 8 12.2091 8 10" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="productNotFound" style="display: none; text-align: center; padding: 100px 0;">
+            <h2>Товар не найден</h2>
+            <p style="margin-top: 20px;"><a href="catalog.html"
+                    style="color: #111; text-decoration: underline;">Вернуться в каталог</a></p>
+        </div>
+    </main>
+
+    <!-- Contacts Block -->
+    <footer class="contacts-section">
+        <div class="contacts-inner">
+            <div class="contacts-brand">
+                <div class="contacts-logo">Biologique Recherche</div>
+                <p class="contacts-tagline">Индивидуальный подход<br>к вашей коже</p>
+            </div>
+            <div class="contacts-nav">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="#">О бренде</a></li>
+                    <li><a href="catalog.html">Продукция</a></li>
+                    <li><a href="#">Процедуры</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="contacts-info">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="tel:+78001234567">+7 800 123-45-67</a></li>
+                    <li><a href="mailto:info@biologique-recherche.ru">info@biologique-recherche.ru</a></li>
+                    <li>Москва, ул. Петровка, 20</li>
+                </ul>
+            </div>
+            <div class="contacts-social">
+                <h4>Мы в сетях</h4>
+                <ul>
+                    <li><a href="#" target="_blank">Instagram</a></li>
+                    <li><a href="#" target="_blank">Telegram</a></li>
+                    <li><a href="#" target="_blank">VKontakte</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="contacts-bottom">
+            <span>&copy; 2025 Biologique Recherche. Все права защищены.</span>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Logic
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const fullscreenMenu = document.getElementById('fullscreenMenu');
+        if (hamburgerBtn && fullscreenMenu) {
+            hamburgerBtn.addEventListener('click', () => {
+                hamburgerBtn.classList.toggle('active');
+                fullscreenMenu.classList.toggle('active');
+                document.body.style.overflow = fullscreenMenu.classList.contains('active') ? 'hidden' : '';
+            });
+            fullscreenMenu.querySelectorAll('.menu-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburgerBtn.classList.remove('active');
+                    fullscreenMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+        }
+    </script>
+
+    <script src="js/cart.js"></script>
+
+    <script>
+        // Database of products matching catalog IDs
+        const PRODUCTS_DB = {
+            lait_ev: {
+                title: "LAIT E.V.",
+                category: "Очищение кожи",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "lait_ev_250",
+                        size: "250 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            lait_vip_o2: {
+                title: "LAIT VIP O2",
+                category: "Очищение кожи",
+                price: 8200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "lait_vip_o2_250",
+                        size: "250 ml",
+                        price: 8200
+                    }
+                ]
+            },
+            lait_sr: {
+                title: "LAIT S.R.",
+                category: "Очищение кожи",
+                price: 7900,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "lait_sr_250",
+                        size: "250 ml",
+                        price: 7900
+                    }
+                ]
+            },
+            lait_dermo_s: {
+                title: "LAIT DERMO-S",
+                category: "Очищение кожи",
+                price: 8100,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "lait_dermo_s_250",
+                        size: "250ml",
+                        price: 8100
+                    }
+                ]
+            },
+            eau_micellaire_biosensible: {
+                title: "EAU MICELLAIRE BIOSENSIBLE",
+                category: "Очищение кожи",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "eau_micellaire_biosensible_250",
+                        size: "250 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            lotion_p50: {
+                title: "LOTION P50",
+                category: "Очищение кожи",
+                price: 8100,
+                img: "assets/фото товара/Group 1276.png",
+                desc: "Легендарный лосьон-эксфолиант. Очищает, балансирует и унифицирует pH кожи. Основа протокола Biologique Recherche.",
+                variants: [
+                    {
+                        id: "lotion_p50",
+                        size: "150 ml",
+                        price: 8100
+                    },
+                    {
+                        id: "lotion_p50_250",
+                        size: "250 ml",
+                        price: 12900
+                    }
+                ]
+            },
+            lotion_p50v: {
+                title: "LOTION P50V",
+                category: "Очищение кожи",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "lotion_p50v_150",
+                        size: "150 ml",
+                        price: 99999
+                    },
+                    {
+                        id: "lotion_p50v_250",
+                        size: "250 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            lotion_p50w: {
+                title: "LOTION P50W",
+                category: "Очищение кожи",
+                price: 8100,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "lotion_p50w_150",
+                        size: "150 ml",
+                        price: 8100
+                    },
+                    {
+                        id: "lotion_p50w_250",
+                        size: "250 ml",
+                        price: 12900
+                    }
+                ]
+            },
+            lotion_p50_pigm_400: {
+                title: "LOTION P50 PIGM 400",
+                category: "Очищение кожи",
+                price: 9100,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "lotion_p50_pigm_400_150",
+                        size: "150 ml",
+                        price: 9100
+                    },
+                    {
+                        id: "lotion_p50_pigm_400_250",
+                        size: "250 ml",
+                        price: 13300
+                    }
+                ]
+            },
+            leauxygenante: {
+                title: "L\"EAUXYGENANTE",
+                category: "Очищение кожи",
+                price: 5900,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "leauxygenante_50",
+                        size: "50 ml",
+                        price: 5900
+                    }
+                ]
+            },
+            lotion_mc_110_1: {
+                title: "LOTION MC 110 N°1",
+                category: "Очищение кожи",
+                price: 11300,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "lotion_mc_110_1_30",
+                        size: "30 ml",
+                        price: 11300
+                    }
+                ]
+            },
+            creme_masque_vernix: {
+                title: "CREME MASQUE VERNIX",
+                category: "Уход за лицом",
+                price: 15800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_masque_vernix_50",
+                        size: "50 ml",
+                        price: 15800
+                    }
+                ]
+            },
+            masque_biosensible: {
+                title: "MASQUE BIOSENSIBLE",
+                category: "Уход за лицом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "masque_biosensible_100",
+                        size: "100 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            masque_vivant: {
+                title: "MASQUE VIVANT",
+                category: "Уход за лицом",
+                price: 9900,
+                img: "assets/фото товара/Group 1277.png",
+                desc: "Глубоко очищающая и балансирующая маска. Содержит экстракт дрожжей, улучшает цвет лица и регулирует выработку себума.",
+                variants: [
+                    {
+                        id: "masque_vivant",
+                        size: "100 ml",
+                        price: 9900
+                    }
+                ]
+            },
+            masque_visolastine: {
+                title: "MASQUE VISOLASTINE +",
+                category: "Уход за лицом",
+                price: 9800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "masque_visolastine_100",
+                        size: "100ml",
+                        price: 9800
+                    }
+                ]
+            },
+            masque_vip_o2: {
+                title: "MASQUE VIP O2",
+                category: "Уход за лицом",
+                price: 15300,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "masque_vip_o2_100",
+                        size: "100 ml",
+                        price: 15300
+                    }
+                ]
+            },
+            biomagic_mask: {
+                title: "BIOMAGIC MASK",
+                category: "Уход за лицом",
+                price: 15300,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "biomagic_mask_100",
+                        size: "100 ml",
+                        price: 15300
+                    }
+                ]
+            },
+            masque_biofixine: {
+                title: "MASQUE BIOFIXINE",
+                category: "Уход за лицом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "masque_biofixine_100",
+                        size: "100 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            elastine_serum_authentique: {
+                title: "ELASTINE SERUM AUTHENTIQUE",
+                category: "Уход за лицом",
+                price: 11200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "elastine_serum_authentique_30",
+                        size: "30ml",
+                        price: 11200
+                    }
+                ]
+            },
+            progeskin_authentique_30: {
+                title: "PROGESKIN AUTHENTIQUE",
+                category: "Уход за лицом",
+                price: 15800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "progeskin_authentique_30",
+                        size: "30ml",
+                        price: 15800
+                    }
+                ]
+            },
+            collagene_originelle_serum: {
+                title: "COLLAGENE ORIGINELLE SERUM",
+                category: "Уход за лицом",
+                price: 15500,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "collagene_originelle_serum",
+                        size: "30 ml",
+                        price: 15500
+                    }
+                ]
+            },
+            extraits_tissulaires_serum: {
+                title: "EXTRAITS TISSULAIRES SERUM AUTHENTIQUE",
+                category: "Уход за лицом",
+                price: 11200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "extraits_tissulaires_serum_30",
+                        size: "30 ml",
+                        price: 11200
+                    }
+                ]
+            },
+            amniotique_vg: {
+                title: "AMNIOTIQUE VG",
+                category: "Уход за лицом",
+                price: 15200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "amniotique_vg_30",
+                        size: "30 ml",
+                        price: 15200
+                    }
+                ]
+            },
+            serum_colostrum_vg: {
+                title: "SERUM COLOSTRUM VG",
+                category: "Уход за лицом",
+                price: 15800,
+                img: "assets/Акции/7106649337-Photoroom 1.png",
+                desc: "Интенсивная липидовосстанавливающая сыворотка. Предотвращает высыхание кожи и восстанавливает защитный барьер.",
+                variants: [
+                    {
+                        id: "serum_colostrum_vg",
+                        size: "30 ml",
+                        price: 15800
+                    }
+                ]
+            },
+            liposmose_serum_authentique: {
+                title: "LIPOSMOSE SERUM AUTHENTIQUE",
+                category: "Уход за лицом",
+                price: 11700,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "liposmose_serum_authentique_30",
+                        size: "30 ml",
+                        price: 11700
+                    }
+                ]
+            },
+            vg_tensil_serum: {
+                title: "VG TENSIL SERUM AUTHENTIQUE",
+                category: "Уход за лицом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "vg_tensil_serum_30",
+                        size: "30 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            oligo_proteines_marines_30: {
+                title: "OLIGO-PROTEINES MARINES SERUM AUTHENTIQUE 3",
+                category: "Уход за лицом",
+                price: 11200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "oligo_proteines_marines_30",
+                        size: "30 ml",
+                        price: 11200
+                    }
+                ]
+            },
+            serum_complexe_iribiol: {
+                title: "COMPLEXE IRIBIOL SERUM AUTHENTIQUE",
+                category: "Уход за лицом",
+                price: 10600,
+                img: "assets/фото товара/Group 1278.png",
+                desc: "Интенсивная увлажняющая сыворотка. Восстанавливает липидный барьер, снижает потерю влаги. Для обезвоженной и сухой кожи.",
+                variants: [
+                    {
+                        id: "serum_complexe_iribiol",
+                        size: "30 ml",
+                        price: 10600
+                    }
+                ]
+            },
+            iso_placenta_serum: {
+                title: "ISO PLACENTA SERUM AUTHENTIQUE",
+                category: "Уход за лицом",
+                price: 11200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "iso_placenta_serum_30",
+                        size: "30 ml",
+                        price: 11200
+                    }
+                ]
+            },
+            serum_biosensible: {
+                title: "SERUM BIOSENSIBLE",
+                category: "Чувствительная кожа",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "serum_biosensible_30",
+                        size: "30 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            dermopore_serum: {
+                title: "DERMOPORE SERUM AUTHENTIQUE",
+                category: "Уход за лицом",
+                price: 12200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "dermopore_serum_30",
+                        size: "30 ml",
+                        price: 12200
+                    }
+                ]
+            },
+            serum_a_glyca: {
+                title: "SERUM A-GLYCA SERUM AUTHENTIQUE",
+                category: "Уход за лицом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "serum_a_glyca_30",
+                        size: "30ml",
+                        price: 99999
+                    }
+                ]
+            },
+            serum_tewl: {
+                title: "SERUM T.E.W.L.",
+                category: "Уход за лицом",
+                price: 6800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "serum_tewl_8",
+                        size: "8 ml",
+                        price: 6800
+                    }
+                ]
+            },
+            serum_matriciel_visage: {
+                title: "SERUM MATRICIEL VISAGE",
+                category: "Уход за лицом",
+                price: 21800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "serum_matriciel_visage_30",
+                        size: "30 ml",
+                        price: 21800
+                    }
+                ]
+            },
+            serum_pigm: {
+                title: "SERUM PIGM 400",
+                category: "Антивозрастной уход",
+                price: 20900,
+                img: "assets/фото товара/Group 1274.png",
+                desc: "Сыворотка против пигментации. Равномерно распределяет меланин, осветляет тёмные пятна. Применяется после лосьона P50 утром и вечером.",
+                variants: [
+                    {
+                        id: "serum_pigm_400",
+                        size: "30ml",
+                        price: 20900
+                    }
+                ]
+            },
+            serum_erythros: {
+                title: "SERUM ERYTHROS",
+                category: "Уход за лицом",
+                price: 13500,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "serum_erythros_30",
+                        size: "30 ml",
+                        price: 13500
+                    }
+                ]
+            },
+            serum_3r: {
+                title: "SERUM 3R",
+                category: "Уход за лицом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "serum_3r_30",
+                        size: "30 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            creme_elastine: {
+                title: "CREME ELASTINE",
+                category: "Уход за лицом",
+                price: 9200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_elastine_50",
+                        size: "50 ml",
+                        price: 9200
+                    }
+                ]
+            },
+            creme_collagene: {
+                title: "CREME COLLAGENE",
+                category: "Уход за лицом",
+                price: 9800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_collagene_50",
+                        size: "50 ml",
+                        price: 9800
+                    }
+                ]
+            },
+            creme_iso_placenta: {
+                title: "CREME ISO PLACENTA",
+                category: "Уход за лицом",
+                price: 9900,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_iso_placenta_50",
+                        size: "50 ml",
+                        price: 9900
+                    }
+                ]
+            },
+            creme_hydravits: {
+                title: "CREME HYDRAVIT\"S",
+                category: "Уход за лицом",
+                price: 10200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_hydravits_50",
+                        size: "50 ml",
+                        price: 10200
+                    }
+                ]
+            },
+            creme_vg_derm: {
+                title: "CREME VG DERM",
+                category: "Уход за лицом",
+                price: 10400,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_vg_derm_50",
+                        size: "50 ml",
+                        price: 10400
+                    }
+                ]
+            },
+            creme_splendide: {
+                title: "CREME SPLENDIDE",
+                category: "Уход за лицом",
+                price: 12900,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_splendide_50",
+                        size: "50 ml",
+                        price: 12900
+                    }
+                ]
+            },
+            la_grande_creme: {
+                title: "LA GRANDE CREME",
+                category: "Антивозрастной уход",
+                price: 50000,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "la_grande_creme_50",
+                        size: "50 ml",
+                        price: 50000
+                    }
+                ]
+            },
+            la_grande_creme_refill: {
+                title: "LA GRANDE CRÈME REFILL",
+                category: "Антивозрастной уход",
+                price: 34000,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "la_grande_creme_refill_50",
+                        size: "30 ml",
+                        price: 34000
+                    }
+                ]
+            },
+            creme_grand_millesime: {
+                title: "CREME GRAND MILLESIME",
+                category: "Антивозрастной уход",
+                price: 15800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_grand_millesime_50",
+                        size: "50 ml",
+                        price: 15800
+                    }
+                ]
+            },
+            creme_vip_o2: {
+                title: "CREME VIP O2",
+                category: "Чувствительная кожа",
+                price: 15800,
+                img: "assets/фото товара/Group 1277.png",
+                desc: "Крем для чувствительной и реактивной кожи. Снимает красноту, укрепляет барьер. Без ароматизаторов. Показана при раздражении и куперозе.",
+                variants: [
+                    {
+                        id: "creme_vip_o2",
+                        size: "50 ml",
+                        price: 15800
+                    }
+                ]
+            },
+            creme_aux_acides_de_fruits: {
+                title: "CRÈME AUX ACIDES DE FRUITS",
+                category: "Уход за лицом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_aux_acides_de_fruits_30",
+                        size: "30 ML",
+                        price: 99999
+                    }
+                ]
+            },
+            creme_adn_metamorphique: {
+                title: "CREME ADN Métamorphique",
+                category: "Антивозрастной уход",
+                price: 15800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_adn_metamorphique_50",
+                        size: "50 ml",
+                        price: 15800
+                    }
+                ]
+            },
+            emulsion_originelle_regenerante: {
+                title: "EMULSION ORIGINELLE REGENERANTE",
+                category: "Уход за лицом",
+                price: 15800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "emulsion_originelle_regenerante_50",
+                        size: "50 ml",
+                        price: 15800
+                    }
+                ]
+            },
+            creme_msr_h: {
+                title: "CREME MSR-H",
+                category: "Уход за лицом",
+                price: 29500,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_msr_h_50",
+                        size: "50 ml",
+                        price: 29500
+                    }
+                ]
+            },
+            creme_biofixine: {
+                title: "CREME BIOFIXINE",
+                category: "Антивозрастной уход",
+                price: 22800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_biofixine_50",
+                        size: "50 ml",
+                        price: 22800
+                    }
+                ]
+            },
+            gel_adn_silkgen: {
+                title: "GEL ADN SILKGEN",
+                category: "Уход за лицом",
+                price: 16900,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "gel_adn_silkgen_50",
+                        size: "50 ml",
+                        price: 16900
+                    }
+                ]
+            },
+            creme_dermo_rl: {
+                title: "CREME DERMO-RL",
+                category: "Уход за лицом",
+                price: 16900,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_dermo_rl_50",
+                        size: "50 ml",
+                        price: 16900
+                    }
+                ]
+            },
+            emulsion_gel_biosensible: {
+                title: "EMULSION GEL BIOSENSIBLE",
+                category: "Чувствительная кожа",
+                price: 15500,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "emulsion_gel_biosensible_50",
+                        size: "50 ml",
+                        price: 15500
+                    }
+                ]
+            },
+            emulsion_gel_biosensible_sr: {
+                title: "EMULSION GEL BIOSENSIBLE S.R.",
+                category: "Чувствительная кожа",
+                price: 15800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "emulsion_gel_biosensible_sr_50",
+                        size: "50 ml",
+                        price: 15800
+                    }
+                ]
+            },
+            creme_dermopurifiante: {
+                title: "CREME DERMOPURIFIANTE",
+                category: "Уход за лицом",
+                price: 10200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_dermopurifiante_50",
+                        size: "50 ml",
+                        price: 10200
+                    }
+                ]
+            },
+            creme_verte_espoir_ar: {
+                title: "CREME VERTE ESPOIR AR",
+                category: "Уход за лицом",
+                price: 11200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "Восстанавливающий крем с биорегенерирующим комплексом. Стимулирует клеточное обновление, снижает признаки усталости. Подходит для всех типов кожи, требующей интенсивного восстановления.",
+                variants: [
+                    {
+                        id: "creme_verte_espoir_ar",
+                        size: "50 ml",
+                        price: 11200
+                    }
+                ]
+            },
+            creme_pigm_400: {
+                title: "CREME PIGM 400",
+                category: "Антивозрастной уход",
+                price: 20800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_pigm_400_50",
+                        size: "50 ml",
+                        price: 20800
+                    }
+                ]
+            },
+            creme_contour_des_yeux_vip_o2: {
+                title: "CREME CONTOUR DES YEUX VIP O2",
+                category: "Уход за лицом",
+                price: 10500,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_contour_des_yeux_vip_o2_15",
+                        size: "15 ml",
+                        price: 10500
+                    }
+                ]
+            },
+            creme_contour_yeux_levres_biofixine: {
+                title: "CREME CONTOUR YEUX ET LEVRES BIOFIXINE",
+                category: "Антивозрастной уход",
+                price: 12900,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_contour_yeux_levres_biofixine_15",
+                        size: "15 ml",
+                        price: 12900
+                    }
+                ]
+            },
+            creme_contour_des_yeux_biosensible: {
+                title: "CREME CONTOUR DES YEUX BIOSENSIBLE",
+                category: "Чувствительная кожа",
+                price: 10500,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_contour_des_yeux_biosensible_15",
+                        size: "15 ml",
+                        price: 10500
+                    }
+                ]
+            },
+            protection_uv_spf50: {
+                title: "PROTECTION U.V. SPF50",
+                category: "Уход за лицом",
+                price: 9800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "protection_uv_spf50_50",
+                        size: "50 ml",
+                        price: 9800
+                    }
+                ]
+            },
+            protection_uv_spf25: {
+                title: "PROTECTION U.V. SPF25",
+                category: "Уход за лицом",
+                price: 13600,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "protection_uv_spf25_50",
+                        size: "50 ml",
+                        price: 13600
+                    }
+                ]
+            },
+            biokiss: {
+                title: "BIOKISS",
+                category: "Уход за лицом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "biokiss_15",
+                        size: "15 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            serum_yall_o2: {
+                title: "SERUM YALL~O2",
+                category: "Уход за лицом",
+                price: 27700,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "serum_yall_o2_30",
+                        size: "30 ML",
+                        price: 27700
+                    }
+                ]
+            },
+            complexe_royal: {
+                title: "COMPLEXE ROYAL",
+                category: "Уход за лицом",
+                price: 24200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "complexe_royal_30",
+                        size: "30 ml",
+                        price: 24200
+                    }
+                ]
+            },
+            serum_grand_millesime: {
+                title: "SERUM GRAND MILLESIME",
+                category: "Антивозрастной уход",
+                price: 27200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "serum_grand_millesime_30",
+                        size: "30 ml",
+                        price: 27200
+                    }
+                ]
+            },
+            silk_plus: {
+                title: "SILK PLUS",
+                category: "Уход за лицом",
+                price: 20900,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "silk_plus_30",
+                        size: "30 ml",
+                        price: 20900
+                    }
+                ]
+            },
+            fluide_vip_o2: {
+                title: "FLUIDE VIP O2",
+                category: "Чувствительная кожа",
+                price: 25200,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "fluide_vip_o2_30",
+                        size: "30 ml",
+                        price: 25200
+                    }
+                ]
+            },
+            le_grand_serum: {
+                title: "LE GRAND SERUM",
+                category: "Антивозрастной уход",
+                price: 45000,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "le_grand_serum_30",
+                        size: "30 ml",
+                        price: 45000
+                    }
+                ]
+            },
+            emulsion_originale_ev: {
+                title: "Émulsion Originale E.V.",
+                category: "Уход за телом",
+                price: 21000,
+                img: "assets/фото товара/Group 1279.png",
+                desc: "Оригинальная эмульсия для тела. Питает, подтягивает, увлажняет. Лёгкая текстура, быстро впитывается. Идеальна после душа или спорта.",
+                variants: [
+                    {
+                        id: "emulsion_originale_ev",
+                        size: "30 ml",
+                        price: 21000
+                    }
+                ]
+            },
+            creme_bio60: {
+                title: "Crème BIO60",
+                category: "Антивозрастной уход",
+                price: 33000,
+                img: "assets/фото товара/Group 1280.png",
+                desc: "Интенсивный питательный крем, способствующий восстановлению упругости и тонуса кожи. Идеально для возрастной кожи.",
+                variants: [
+                    {
+                        id: "creme_bio60",
+                        size: "30 ml",
+                        price: 33000
+                    }
+                ]
+            },
+            huile_fondamentale: {
+                title: "Huile Fondamentale",
+                category: "Профессиональный уход",
+                price: 15000,
+                img: "assets/фото товара/907d0f56-cb6d-4890-af29-f7a4f3f56fd6 (1) 2-Photoroom 3.png",
+                desc: "Питательное масло для тела и волос. Богатый комплекс растительных масел для глубокого восстановления.",
+                variants: [
+                    {
+                        id: "huile_fondamentale",
+                        size: "30 ml",
+                        price: 15000
+                    }
+                ]
+            },
+            creme_biomagic_promo: {
+                title: "Crème Biomagic",
+                category: "Уход за лицом",
+                price: 15400,
+                img: "assets/Акции/907d0f56-cb6d-4890-af29-f7a4f3f56fd6 (1) 2-Photoroom (8) 2.png",
+                desc: "Матирующий и подтягивающий крем. Очищает поры и придает коже матовость и свежесть.",
+                variants: [
+                    {
+                        id: "creme_biomagic_promo",
+                        size: "30 ml",
+                        price: 15400
+                    }
+                ]
+            },
+            serum_placenta_promo: {
+                title: "Serum Placenta",
+                category: "Уход за лицом",
+                price: 13500,
+                img: "assets/Акции/SEMATV-600x1096-Photoroom 1.png",
+                desc: "Восстанавливающая сыворотка, эффективна против постакне и для восстановления ослабленной кожи.",
+                variants: [
+                    {
+                        id: "serum_placenta_promo",
+                        size: "30 ml",
+                        price: 13500
+                    }
+                ]
+            },
+            serum_amniotique_promo: {
+                title: "Sérum Amniotique",
+                category: "Уход за лицом",
+                price: 16800,
+                img: "assets/Акции/assets_task_01jzdjjj15ew5rzhmc0szt57rs_1751728701_img_0-Photoroom (2) 1-Photoroom (4) 2.png",
+                desc: "Увлажняющая сыворотка для стрессированной кожи.",
+                variants: [
+                    {
+                        id: "serum_amniotique_promo",
+                        size: "30 ml",
+                        price: 16800
+                    }
+                ]
+            },
+            lotion_p50_corps: {
+                title: "LOTION P50 CORPS",
+                category: "Уход за телом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "lotion_p50_corps_250",
+                        size: "250 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            gommage_p50_corps: {
+                title: "GOMMAGE P50 CORPS",
+                category: "Уход за телом",
+                price: 12800,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "gommage_p50_corps_200",
+                        size: "200 ml",
+                        price: 12800
+                    }
+                ]
+            },
+            serum_matriciel_corps: {
+                title: "SERUM MATRICIEL CORPS",
+                category: "Уход за телом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "serum_matriciel_corps_100",
+                        size: "100 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            huile_dermotonique: {
+                title: "HUILE DERMOTONIQUE",
+                category: "Уход за телом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "huile_dermotonique_100",
+                        size: "100 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            huile_detente: {
+                title: "HUILE DETENTE",
+                category: "Уход за телом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "huile_detente_100",
+                        size: "100 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            lipogen_ac: {
+                title: "LIPOGEN AC",
+                category: "Уход за телом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "lipogen_ac_100",
+                        size: "100ml",
+                        price: 99999
+                    }
+                ]
+            },
+            creme_msr_h_corps: {
+                title: "CREME MSR-H CORPS",
+                category: "Уход за телом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_msr_h_corps_200",
+                        size: "200 ml",
+                        price: 99999
+                    }
+                ]
+            },
+            creme_liposcult_ac: {
+                title: "CREME LIPOSCULT AC",
+                category: "Уход за телом",
+                price: 99999,
+                img: "assets/фото товара/Group 1205.png",
+                desc: "",
+                variants: [
+                    {
+                        id: "creme_liposcult_ac_200",
+                        size: "200 ML",
+                        price: 99999
+                    }
+                ]
+            }
+        };
+
+        const DEF_DESC = 'Профессиональное средство Biologique Recherche с патентованными компонентами для видимого результата.';
+        const DEF_CAT = 'Профессиональный уход';
+
+        function formatPrice(price) {
+            return Number(price).toLocaleString('ru-RU') + ' ₽';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get('id');
+
+            document.getElementById('productContent').style.display = 'flex'; // Always show content container
+
+            const product = PRODUCTS_DB[productId];
+            if (!product) {
+                document.getElementById('productContent').style.display = 'none'; // Hide if product not found
+                document.getElementById('productNotFound').style.display = 'block';
+                return;
+            }
+
+            // Set basic info
+            document.title = product.title + " - Biologique Recherche";
+            document.getElementById('bcName').textContent = product.title; // Update breadcrumb
+            document.getElementById('productTitle').textContent = product.title;
+            document.getElementById('productCategory').textContent = product.category || DEF_CAT;
+            document.getElementById('productDesc').textContent = product.desc || DEF_DESC;
+            document.getElementById('productImg').src = product.img || 'assets/3.png'; // Fallback image
+            document.getElementById('productImg').alt = product.title; // Set alt for image
+
+            const priceEl = document.getElementById('productPrice');
+            const cartBtn = document.getElementById('addToCartBtn');
+            const variantsContainer = document.getElementById('productVariants');
+
+            let currentVariant = null;
+
+            if (product.variants && product.variants.length > 0) { // Check for variants array and if it's not empty
+                // Filter out 'Default' size so it doesn't show as a button
+                const validVariants = product.variants.filter(v => v.size !== 'Default');
+
+                if (validVariants.length >= 1) {
+                    variantsContainer.style.display = 'flex';
+                    variantsContainer.innerHTML = '';
+
+                    validVariants.forEach((variant, index) => {
+                        const pill = document.createElement('button');
+                        pill.className = 'variant-pill';
+                        if (index === 0) pill.classList.add('active');
+                        pill.textContent = variant.size;
+
+                        pill.addEventListener('click', () => {
+                            document.querySelectorAll('.variant-pill').forEach(p => p.classList.remove('active'));
+                            pill.classList.add('active');
+                            updatePriceAndCart(variant);
+                        });
+
+                        variantsContainer.appendChild(pill);
+                    });
+
+                    // Default to first valid variant
+                    updatePriceAndCart(validVariants[0]);
+                } else {
+                    // Only 'Default' was present
+                    updatePriceAndCart(product.variants[0]);
+                }
+            } else {
+                // Single product or default no-variants
+                // If no variants array, create a default one from the main product price
+                let variant = { id: productId, price: product.price, size: 'Default' };
+                // If variants array exists but is empty, or only one variant, use that
+                if (product.variants && product.variants.length === 1) {
+                    variant = product.variants[0];
+                }
+                updatePriceAndCart(variant);
+            }
+
+            function updatePriceAndCart(variant) {
+                currentVariant = variant;
+                priceEl.textContent = formatPrice(variant.price);
+            }
+
+            cartBtn.addEventListener('click', () => {
+                if (!currentVariant) return;
+
+                const items = JSON.parse(localStorage.getItem('br_cart')) || [];
+                const idx = items.findIndex(c => c.id === currentVariant.id);
+                if (idx === -1) {
+                    items.push({
+                        id: currentVariant.id,
+                        title: product.title + (currentVariant.size && currentVariant.size !== 'Default' ? ` ${currentVariant.size}` : ''),
+                        price: currentVariant.price,
+                        imgSrc: product.img,
+                        qty: 1
+                    });
+                } else {
+                    items[idx].qty += 1;
+                }
+                localStorage.setItem('br_cart', JSON.stringify(items));
+
+                cartBtn.classList.add('added');
+                cartBtn.innerHTML = 'Добавлено ✓';
+                setTimeout(() => {
+                    cartBtn.classList.remove('added');
+                    cartBtn.innerHTML = `В корзину
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 2L3 6V20C3 21.1046 3.89543 22 5 22H19C20.1046 22 21 21.1046 21 20V6L18 2H6Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3 6H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 10C16 12.2091 14.2091 14 12 14C9.79086 14 8 12.2091 8 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>`;
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+
+</html>

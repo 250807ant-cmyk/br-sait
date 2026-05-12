@@ -1,0 +1,1609 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - Biologique Recherche</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style_new.css">
+</head>
+
+<body class="catalog-page-body">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="index.html" class="logo">
+                <img src="assets/лого.png" alt="Biologique Recherche Logo" class="logo-img">
+                Biologique Recherche
+            </a>
+        </div>
+        <div class="nav-right">
+            <a href="cart.html" class="nav-link cart-link">
+                Корзина
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 2L3 6V20C3 21.1046 3.89543 22 5 22H19C20.1046 22 21 21.1046 21 20V6L18 2H6Z"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M3 6H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M16 10C16 12.2091 14.2091 14 12 14C9.79086 14 8 12.2091 8 10" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="cart-count-badge" style="display:none;"></span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Catalog Hero Section -->
+    <header class="catalog-hero">
+        <img src="assets/каталог.png" alt="Catalog Background" class="catalog-hero__bg">
+        <div class="catalog-hero__content">
+            <h1 class="catalog-hero__title">весь каталог</h1>
+        </div>
+        <!-- Category pills bottom-right -->
+        <div class="hero-faq">
+            <div class="hero-faq__pills">
+                <a href="#" class="hero-faq__pill" data-filter="anti-aging">антивозрастной уход</a>
+                <a href="#" class="hero-faq__pill" data-filter="sensitive">чувствительная кожа</a>
+                <a href="#" class="hero-faq__pill" data-filter="professional">профессиональный уход</a>
+                <!-- flex row break -->
+                <div class="hero-faq__break"></div>
+                <a href="#" class="hero-faq__pill active" data-filter="all">весь уход</a>
+                <a href="#" class="hero-faq__pill" data-filter="face-care">уход за лицом</a>
+                <a href="#" class="hero-faq__pill" data-filter="body-care">уход за телом</a>
+                <a href="#" class="hero-faq__pill" data-filter="cleansing">очищение кожи</a>
+                <a href="#" class="hero-faq__pill" data-filter="makeup">декоративная косметика</a>
+                <a href="#" class="hero-faq__pill" data-filter="men">мужской уход</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="catalog-page-container catalog-light">
+        <!-- Breadcrumbs + Sort on same row -->
+        <div class="catalog-topbar">
+            <div class="catalog-breadcrumbs">
+                <a href="index.html">главная</a> / <span>каталог</span>
+            </div>
+            <!-- Hidden filter list for JS compatibility -->
+            <ul class="catalog-filters" style="display:none">
+                <li><a href="#" class="active" data-filter="all">весь уход</a></li>
+                <li><a href="#" data-filter="face-care">уход за лицом</a></li>
+                <li><a href="#" data-filter="body-care">уход за телом</a></li>
+                <li><a href="#" data-filter="cleansing">очищение кожи</a></li>
+                <li><a href="#" data-filter="makeup">декоративная косметика</a></li>
+                <li><a href="#" data-filter="men">мужской уход</a></li>
+                <li><a href="#" data-filter="anti-aging">антивозрастной уход</a></li>
+                <li><a href="#" data-filter="sensitive">чувствительная кожа</a></li>
+                <li><a href="#" data-filter="professional">профессиональный уход</a></li>
+            </ul>
+            <div class="custom-dropdown" id="catalogSortDropdown">
+                <div class="custom-dropdown-selected">
+                    <span id="sortSelectedText">Сортировка</span>
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" <path d="M1 1.5L6 6.5L11 1.5"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="custom-dropdown-options">
+                    <div class="custom-dropdown-option selected" data-value="default">Сортировка</div>
+                    <div class="custom-dropdown-option" data-value="price-asc">Сначала дешевые</div>
+                    <div class="custom-dropdown-option" data-value="price-desc">Сначала дорогие</div>
+                    <div class="custom-dropdown-option" data-value="alpha">По алфавиту</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="catalog-grid">
+
+            <div class="wb-card" data-category="face-care" data-price="11200" data-id="creme_verte_espoir_ar">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="Crème Verte Espoir AR">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME VERTE ESPOIR AR</div>
+                    <span class="wb-price">11 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="anti-aging" data-price="20900" data-id="serum_pigm">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1274.png" alt="Serum Pigm 400">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">SERUM PIGM 400</div>
+                    <span class="wb-price">20 900 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="8100" data-id="lotion_p50">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1276.png" alt="Lotion P50">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LOTION P50</div>
+                    <span class="wb-price">от 8 100 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="sensitive" data-price="15800" data-id="creme_vip_o2">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1277.png" alt="Crème VIP O2">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME VIP O2</div>
+                    <span class="wb-price">15 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="10600" data-id="serum_complexe_iribiol">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1278.png" alt="Sérum Complexe Iribiol">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">COMPLEXE IRIBIOL SERUM AUTHENTIQUE</div>
+                    <span class="wb-price">10 600 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="body-care" data-price="21000" data-id="emulsion_originale_ev">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1279.png" alt="Émulsion Originale E.V.">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">Émulsion Originale E.V.</div>
+                    <span class="wb-price">21 000 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="anti-aging" data-price="33000" data-id="creme_bio60">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1280.png" alt="Crème BIO60">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">Crème BIO60</div>
+                    <span class="wb-price">33 000 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="professional" data-price="15000" data-id="huile_fondamentale">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/907d0f56-cb6d-4890-af29-f7a4f3f56fd6 (1) 2-Photoroom 3.png"
+                        alt="Huile Fondamentale">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">Huile Fondamentale</div>
+                    <span class="wb-price">15 000 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="99999" data-id="lait_ev">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="LAIT E.V. 250 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LAIT E.V.</div>
+                    <span class="wb-price">99 999 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="8200" data-id="lait_vip_o2">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="LAIT VIP O2 250 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LAIT VIP O2</div>
+                    <span class="wb-price">8 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="7900" data-id="lait_sr">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="LAIT S.R. 250 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LAIT S.R.</div>
+                    <span class="wb-price">7 900 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="8100" data-id="lait_dermo_s">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="LAIT DERMO-S 250ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LAIT DERMO-S</div>
+                    <span class="wb-price">8 100 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="99999" data-id="eau_micellaire_biosensible">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="EAU MICELLAIRE BIOSENSIBLE 250 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">EAU MICELLAIRE BIOSENSIBLE</div>
+                    <span class="wb-price">99 999 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="99999" data-id="lotion_p50v">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="LOTION P50V 150 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LOTION P50V</div>
+                    <span class="wb-price">от 99 999 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="8100" data-id="lotion_p50w">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="LOTION P50W 150 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LOTION P50W</div>
+                    <span class="wb-price">от 8 100 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="9100" data-id="lotion_p50_pigm_400">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="LOTION P50 PIGM 400 150 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LOTION P50 PIGM 400</div>
+                    <span class="wb-price">от 9 100 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="5900" data-id="leauxygenante">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="L'EAUXYGENANTE 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">L"EAUXYGENANTE</div>
+                    <span class="wb-price">5 900 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="11300" data-id="lotion_mc_110_1">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="LOTION MC 110 N°1 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LOTION MC 110 N°1</div>
+                    <span class="wb-price">11 300 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="15800" data-id="creme_masque_vernix">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME MASQUE VERNIX 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME MASQUE VERNIX</div>
+                    <span class="wb-price">15 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="99999" data-id="masque_biosensible">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="MASQUE BIOSENSIBLE 100 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">MASQUE BIOSENSIBLE</div>
+                    <span class="wb-price">99 999 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="9900" data-id="masque_vivant">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="MASQUE VIVANT 100 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">MASQUE VIVANT</div>
+                    <span class="wb-price">от 9 900 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="9800" data-id="masque_visolastine">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="MASQUE VISOLASTINE + 100ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">MASQUE VISOLASTINE +</div>
+                    <span class="wb-price">9 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="15300" data-id="masque_vip_o2">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="MASQUE VIP O2 100 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">MASQUE VIP O2</div>
+                    <span class="wb-price">15 300 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="15300" data-id="biomagic_mask">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="BIOMAGIC MASK 100 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">BIOMAGIC MASK</div>
+                    <span class="wb-price">15 300 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="99999" data-id="masque_biofixine">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="MASQUE BIOFIXINE 100 ML">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">MASQUE BIOFIXINE</div>
+                    <span class="wb-price">99 999 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="11200" data-id="elastine_serum_authentique">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="ELASTINE SERUM AUTHENTIQUE 30ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">ELASTINE SERUM AUTHENTIQUE</div>
+                    <span class="wb-price">11 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="15800" data-id="progeskin_authentique_30">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="PROGESKIN AUTHENTIQUE">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">PROGESKIN AUTHENTIQUE</div>
+                    <span class="wb-price">15 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="15500" data-id="collagene_originelle_serum">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="COLLAGENE ORIGINELLE SERUM">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">COLLAGENE ORIGINELLE SERUM</div>
+                    <span class="wb-price">15 500 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="11200" data-id="extraits_tissulaires_serum">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="EXTRAITS TISSULAIRES SERUM AUTHENTIQUE 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">EXTRAITS TISSULAIRES SERUM AUTHENTIQUE</div>
+                    <span class="wb-price">11 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="15200" data-id="amniotique_vg">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="AMNIOTIQUE VG 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">AMNIOTIQUE VG</div>
+                    <span class="wb-price">15 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="11700" data-id="liposmose_serum_authentique">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="LIPOSMOSE SERUM AUTHENTIQUE 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LIPOSMOSE SERUM AUTHENTIQUE</div>
+                    <span class="wb-price">11 700 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="99999" data-id="vg_tensil_serum">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="VG TENSIL SERUM AUTHENTIQUE 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">VG TENSIL SERUM AUTHENTIQUE</div>
+                    <span class="wb-price">99 999 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="11200" data-id="oligo_proteines_marines_30">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="OLIGO-PROTEINES MARINES SERUM AUTHENTIQUE 3">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">OLIGO-PROTEINES MARINES SERUM AUTHENTIQUE 3</div>
+                    <span class="wb-price">11 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="11200" data-id="iso_placenta_serum">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="ISO PLACENTA SERUM AUTHENTIQUE 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">ISO PLACENTA SERUM AUTHENTIQUE</div>
+                    <span class="wb-price">11 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="sensitive" data-price="99999" data-id="serum_biosensible">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="SERUM BIOSENSIBLE 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">SERUM BIOSENSIBLE</div>
+                    <span class="wb-price">99 999 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="12200" data-id="dermopore_serum">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="DERMOPORE SERUM AUTHENTIQUE 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">DERMOPORE SERUM AUTHENTIQUE</div>
+                    <span class="wb-price">12 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="99999" data-id="serum_a_glyca">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="SERUM A-GLYCA SERUM AUTHENTIQUE 30ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">SERUM A-GLYCA SERUM AUTHENTIQUE</div>
+                    <span class="wb-price">99 999 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="6800" data-id="serum_tewl">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="SERUM T.E.W.L. 8 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">SERUM T.E.W.L.</div>
+                    <span class="wb-price">6 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="21800" data-id="serum_matriciel_visage">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="SERUM MATRICIEL VISAGE 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">SERUM MATRICIEL VISAGE</div>
+                    <span class="wb-price">21 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="13500" data-id="serum_erythros">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="SERUM ERYTHROS 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">SERUM ERYTHROS</div>
+                    <span class="wb-price">13 500 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="99999" data-id="serum_3r">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="SERUM 3R 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">SERUM 3R</div>
+                    <span class="wb-price">99 999 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="9200" data-id="creme_elastine">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME ELASTINE 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME ELASTINE</div>
+                    <span class="wb-price">9 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="9800" data-id="creme_collagene">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME COLLAGENE 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME COLLAGENE</div>
+                    <span class="wb-price">9 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="9900" data-id="creme_iso_placenta">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME ISO PLACENTA 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME ISO PLACENTA</div>
+                    <span class="wb-price">9 900 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="10200" data-id="creme_hydravits">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME HYDRAVIT'S 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME HYDRAVIT"S</div>
+                    <span class="wb-price">10 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="10400" data-id="creme_vg_derm">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME VG DERM 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME VG DERM</div>
+                    <span class="wb-price">10 400 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="12900" data-id="creme_splendide">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME SPLENDIDE 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME SPLENDIDE</div>
+                    <span class="wb-price">12 900 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="anti-aging" data-price="50000" data-id="la_grande_creme">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="LA GRANDE CREME 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LA GRANDE CREME</div>
+                    <span class="wb-price">50 000 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="anti-aging" data-price="34000" data-id="la_grande_creme_refill">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="LA GRANDE CRÈME REFILL 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LA GRANDE CRÈME REFILL</div>
+                    <span class="wb-price">34 000 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="anti-aging" data-price="15800" data-id="creme_grand_millesime">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME GRAND MILLESIME 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME GRAND MILLESIME</div>
+                    <span class="wb-price">15 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="99999" data-id="creme_aux_acides_de_fruits">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CRÈME AUX ACIDES DE FRUITS 30 ML">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CRÈME AUX ACIDES DE FRUITS</div>
+                    <span class="wb-price">99 999 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="anti-aging" data-price="15800" data-id="creme_adn_metamorphique">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME ADN Métamorphique 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME ADN Métamorphique</div>
+                    <span class="wb-price">15 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="15800" data-id="emulsion_originelle_regenerante">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="EMULSION ORIGINELLE REGENERANTE 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">EMULSION ORIGINELLE REGENERANTE</div>
+                    <span class="wb-price">15 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="29500" data-id="creme_msr_h">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME MSR-H 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME MSR-H</div>
+                    <span class="wb-price">29 500 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="anti-aging" data-price="22800" data-id="creme_biofixine">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME BIOFIXINE 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME BIOFIXINE</div>
+                    <span class="wb-price">22 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="16900" data-id="gel_adn_silkgen">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="GEL ADN SILKGEN 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">GEL ADN SILKGEN</div>
+                    <span class="wb-price">16 900 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="16900" data-id="creme_dermo_rl">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME DERMO-RL 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME DERMO-RL</div>
+                    <span class="wb-price">16 900 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="sensitive" data-price="15500" data-id="emulsion_gel_biosensible">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="EMULSION GEL BIOSENSIBLE 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">EMULSION GEL BIOSENSIBLE</div>
+                    <span class="wb-price">15 500 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="sensitive" data-price="15800" data-id="emulsion_gel_biosensible_sr">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="EMULSION GEL BIOSENSIBLE S.R. 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">EMULSION GEL BIOSENSIBLE S.R.</div>
+                    <span class="wb-price">15 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="10200" data-id="creme_dermopurifiante">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME DERMOPURIFIANTE 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME DERMOPURIFIANTE</div>
+                    <span class="wb-price">10 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="anti-aging" data-price="20800" data-id="creme_pigm_400">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME PIGM 400 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME PIGM 400</div>
+                    <span class="wb-price">20 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="10500" data-id="creme_contour_des_yeux_vip_o2">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME CONTOUR DES YEUX VIP O2 15 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME CONTOUR DES YEUX VIP O2</div>
+                    <span class="wb-price">10 500 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="anti-aging" data-price="12900"
+                data-id="creme_contour_yeux_levres_biofixine">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME CONTOUR YEUX ET LEVRES BIOFIXINE 15 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME CONTOUR YEUX ET LEVRES BIOFIXINE</div>
+                    <span class="wb-price">12 900 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="sensitive" data-price="10500"
+                data-id="creme_contour_des_yeux_biosensible">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="CREME CONTOUR DES YEUX BIOSENSIBLE 15 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">CREME CONTOUR DES YEUX BIOSENSIBLE</div>
+                    <span class="wb-price">10 500 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="9800" data-id="protection_uv_spf50">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="PROTECTION U.V. SPF50 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">PROTECTION U.V. SPF50</div>
+                    <span class="wb-price">9 800 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="13600" data-id="protection_uv_spf25">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="PROTECTION U.V. SPF25 50 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">PROTECTION U.V. SPF25</div>
+                    <span class="wb-price">13 600 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="99999" data-id="biokiss">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="BIOKISS 15 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">BIOKISS</div>
+                    <span class="wb-price">99 999 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="27700" data-id="serum_yall_o2">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="SERUM YALL~O2 30 ML">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">SERUM YALL~O2</div>
+                    <span class="wb-price">27 700 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="24200" data-id="complexe_royal">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="COMPLEXE ROYAL 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">COMPLEXE ROYAL</div>
+                    <span class="wb-price">24 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="anti-aging" data-price="27200" data-id="serum_grand_millesime">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="SERUM GRAND MILLESIME 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">SERUM GRAND MILLESIME</div>
+                    <span class="wb-price">27 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="20900" data-id="silk_plus">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="SILK PLUS 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">SILK PLUS</div>
+                    <span class="wb-price">20 900 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="sensitive" data-price="25200" data-id="fluide_vip_o2">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="FLUIDE VIP O2 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">FLUIDE VIP O2</div>
+                    <span class="wb-price">25 200 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="anti-aging" data-price="45000" data-id="le_grand_serum">
+                <div class="wb-card__img">
+                    <img src="assets/фото товара/Group 1205.png" alt="LE GRAND SERUM 30 ml">
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__footer">
+                    <div class="wb-card__title">LE GRAND SERUM</div>
+                    <span class="wb-price">45 000 ₽</span>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="15800" data-id="serum_colostrum_vg">
+                <div class="wb-card__img promo-img-container">
+                    <img src="assets/Акции/7106649337-Photoroom 1.png" alt="Serum Colostrum VG">
+                    <div class="promo-badge">-20%</div>
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__title">Serum Colostrum VG</div>
+                    <div class="wb-card__footer promo-footer">
+                        <div class="price-container">
+                            <span class="old-price">18 000 ₽</span>
+                            <span class="wb-price promo-price">11 200 ₽</span>
+                        </div>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="10600" data-id="masque_vivant_promo">
+                <div class="wb-card__img promo-img-container">
+                    <img src="assets/Акции/7644786390-no-bg-preview (carve.photos) 1.png" alt="Masque Vivant">
+                    <div class="promo-badge">-15%</div>
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__title">Masque Vivant</div>
+                    <div class="wb-card__footer promo-footer">
+                        <div class="price-container">
+                            <span class="old-price">12 500 ₽</span>
+                            <span class="wb-price promo-price">10 600 ₽</span>
+                        </div>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="15400" data-id="creme_biomagic_promo">
+                <div class="wb-card__img promo-img-container">
+                    <img src="assets/Акции/907d0f56-cb6d-4890-af29-f7a4f3f56fd6 (1) 2-Photoroom (8) 2.png"
+                        alt="Crème Biomagic">
+                    <div class="promo-badge">-30%</div>
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__title">Crème Biomagic</div>
+                    <div class="wb-card__footer promo-footer">
+                        <div class="price-container">
+                            <span class="old-price">22 000 ₽</span>
+                            <span class="wb-price promo-price">15 400 ₽</span>
+                        </div>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="cleansing" data-price="7350" data-id="lotion_p50_promo">
+                <div class="wb-card__img promo-img-container">
+                    <img src="assets/Акции/LIPOAC-600x980-Photoroom 1.png" alt="Lotion P50">
+                    <div class="promo-badge">-25%</div>
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__title">Lotion P50</div>
+                    <div class="wb-card__footer promo-footer">
+                        <div class="price-container">
+                            <span class="old-price">9 800 ₽</span>
+                            <span class="wb-price promo-price">7 350 ₽</span>
+                        </div>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="13500" data-id="serum_placenta_promo">
+                <div class="wb-card__img promo-img-container">
+                    <img src="assets/Акции/SEMATV-600x1096-Photoroom 1.png" alt="Serum Placenta">
+                    <div class="promo-badge">-10%</div>
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__title">Serum Placenta</div>
+                    <div class="wb-card__footer promo-footer">
+                        <div class="price-container">
+                            <span class="old-price">15 000 ₽</span>
+                            <span class="wb-price promo-price">13 500 ₽</span>
+                        </div>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wb-card" data-category="face-care" data-price="16800" data-id="serum_amniotique_promo">
+                <div class="wb-card__img promo-img-container">
+                    <img src="assets/Акции/assets_task_01jzdjjj15ew5rzhmc0szt57rs_1751728701_img_0-Photoroom (2) 1-Photoroom (4) 2.png"
+                        alt="Sérum Amniotique">
+                    <div class="promo-badge">-40%</div>
+                </div>
+                <div class="wb-card__content">
+                    <div class="wb-card__title">Sérum Amniotique</div>
+                    <div class="wb-card__footer promo-footer">
+                        <div class="price-container">
+                            <span class="old-price">28 000 ₽</span>
+                            <span class="wb-price promo-price">16 800 ₽</span>
+                        </div>
+                        <button class="wb-add-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Contacts Block -->
+    <footer class="contacts-section">
+        <div class="contacts-inner">
+
+            <div class="contacts-brand">
+                <div class="contacts-logo">Biologique Recherche</div>
+                <p class="contacts-tagline">Индивидуальный подход<br>к вашей коже</p>
+            </div>
+
+            <div class="contacts-nav">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="#">О бренде</a></li>
+                    <li><a href="catalog.html">Продукция</a></li>
+                    <li><a href="#">Процедуры</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="contacts-info">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="tel:+78001234567">+7 800 123-45-67</a></li>
+                    <li><a href="mailto:info@biologique-recherche.ru">info@biologique-recherche.ru</a></li>
+                    <li>Москва, ул. Петровка, 20</li>
+                </ul>
+            </div>
+
+            <div class="contacts-social">
+                <h4>Мы в сетях</h4>
+                <ul>
+                    <li><a href="#" target="_blank">Instagram</a></li>
+                    <li><a href="#" target="_blank">Telegram</a></li>
+                    <li><a href="#" target="_blank">VKontakte</a></li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="contacts-bottom">
+            <span>&copy; 2025 Biologique Recherche. Все права защищены.</span>
+        </div>
+    </footer>
+
+    <!-- Fullscreen Menu Overlay -->
+    <div class="fullscreen-menu" id="fullscreenMenu">
+        <div class="menu-content">
+            <ul class="menu-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог товаров</a></li>
+                <li><a href="cart.html">Корзина</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Hamburger Menu Logic
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const fullscreenMenu = document.getElementById('fullscreenMenu');
+
+        if (hamburgerBtn && fullscreenMenu) {
+            hamburgerBtn.addEventListener('click', () => {
+                hamburgerBtn.classList.toggle('active');
+                fullscreenMenu.classList.toggle('active');
+                document.body.style.overflow = fullscreenMenu.classList.contains('active') ? 'hidden' : '';
+            });
+
+            const menuLinks = fullscreenMenu.querySelectorAll('.menu-links a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburgerBtn.classList.remove('active');
+                    fullscreenMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+        }
+    </script>
+
+    <script src="js/catalog.js"></script>
+    <script src="js/cart.js"></script>
+
+    <script>
+        document.querySelectorAll('.wb-card').forEach(card => {
+            card.style.cursor = 'pointer';
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('.wb-add-btn')) {
+                    const id = card.dataset.id;
+                    const items = JSON.parse(localStorage.getItem('br_cart')) || [];
+
+                    // We need to fetch the actual product from PRODUCTS_DB if possible
+                    // If not defined here, rely on basic data from card
+                    let title = card.querySelector('.wb-card__title')?.textContent || id;
+                    let price = Number(card.dataset.price) || 0;
+                    let imgSrc = card.querySelector('img')?.src || '';
+                    let variantId = id;
+
+                    // If PRODUCTS_DB is available (it's not loaded in catalog.html typically, unless we add it)
+                    // Wait, PRODUCTS_DB is only in product.html. So we must guess or fetch.
+                    const idx = items.findIndex(c => c.id === variantId);
+
+                    if (idx === -1) {
+                        items.push({ id: variantId, title: title, price: price, imgSrc: imgSrc, qty: 1 });
+                    } else {
+                        items[idx].qty = (items[idx].qty || 1) + 1;
+                    }
+
+                    localStorage.setItem('br_cart', JSON.stringify(items));
+
+                    const btn = e.target.closest('.wb-add-btn');
+                    btn.style.background = '#ccc';
+                    setTimeout(() => { btn.style.background = ''; }, 500);
+                    return;
+                }
+
+                // Do not navigate if user is interacting with the swipe-to-cart track
+                if (e.target.closest('.drag-track')) {
+                    return;
+                }
+
+                const id = card.dataset.id;
+                if (id) {
+                    window.location.href = 'product.html?id=' + encodeURIComponent(id);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
